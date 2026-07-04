@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# This project is a Vite single-page app, not a Next.js app. The Next.js
+# runtime plugin is enabled at the site level and otherwise fails the build
+# with "publish directory does not contain expected Next.js build output".
+# This flag uses the plugin's built-in escape hatch to skip it.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
